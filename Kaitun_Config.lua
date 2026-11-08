@@ -101,7 +101,9 @@ L:AddInput("KTRollAt", { Text = "Gems Before Rolling (0 = roll anytime)", Defaul
 L:AddInput("KTSave", { Text = "Gems To Save At The End", Default = "0", Numeric = true, Finished = false })
 L:AddLabel("Saved after every Wanted and Support unit is owned.", true)
 L:AddInput("KTHook", { Text = "Discord Webhook (optional)", Default = "", Placeholder = "https://discord.com/api/webhooks/..." })
-L:AddLabel("Pings you when the goal is done. Then it farms gems in Inf 6.", true)
+L:AddDropdown("KTHookType", { Text = "Webhook Type", Values = { "Goal Only", "Progress", "Run Results" }, Default = "Goal Only" })
+L:AddLabel("Goal Only: ping when the goal is done.\n\nProgress: short update every 15 min.\n\nRun Results: every match.\n\nAll 3 ping you if you disconnect.", true)
+L:AddInput("KTHookPing", { Text = "Discord User ID To Ping (optional)", Default = "", Numeric = true, Placeholder = "123456789012345678" })
 
 R:AddDropdown("KTCompass", { Text = "Wanted (Compass Use)", Values = MYTHIC, Default = pick("elyssia", MYTHIC[1]), Searchable = true })
 R:AddLabel("ONLY 1 compass per account. Pick 1 unit.", true)
@@ -147,6 +149,8 @@ local function build()
         ("    RollAtGems = %d,"):format(num("KTRollAt", 0)),
         ("    SaveGems = %d,"):format(num("KTSave", 0)),
         ("    Webhook = %q,"):format(tostring(Options.KTHook.Value or "")),
+        ("    WebhookType = %q,"):format(tostring(Options.KTHookType.Value or "Goal Only")),
+        ("    WebhookPing = %q,"):format(tostring(Options.KTHookPing.Value or "")),
         "}",
     }, "\n")
 end
