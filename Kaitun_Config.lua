@@ -100,6 +100,8 @@ L:AddLabel("Hard = clears Normal first, then Hard once your compass unit is evol
 L:AddInput("KTRollAt", { Text = "Gems Before Rolling (0 = roll anytime)", Default = "0", Numeric = true, Finished = false })
 L:AddInput("KTSave", { Text = "Gems To Save At The End", Default = "0", Numeric = true, Finished = false })
 L:AddLabel("Saved after every Wanted and Support unit is owned.", true)
+L:AddToggle("KTChalAfter", { Text = "Keep Doing Challenges After Evolving", Default = false })
+L:AddLabel("Off: half-hourly challenges stop once every Wanted + Support unit is evolved. The daily challenge always runs.", true)
 L:AddInput("KTHook", { Text = "Discord Webhook (optional)", Default = "", Placeholder = "https://discord.com/api/webhooks/..." })
 L:AddDropdown("KTHookType", { Text = "Webhook Type", Values = { "Goal Only", "Progress", "Run Results" }, Default = "Goal Only" })
 L:AddLabel("Goal Only: ping when the goal is done.\n\nProgress: short update every 15 min.\n\nRun Results: every match.\n\nAll 3 ping you if you disconnect.", true)
@@ -120,7 +122,7 @@ R:AddLabel("Mythic supports (Zombie, Griffin...) are rolled only after every Wan
 
 local Info = (Tab.AddRightGroupbox or Tab.AddRightSection)(Tab, "Read Me", "info")
 Info:AddLabel("If you wish to also farm for Griffin and Zombie, select them in Support Units, not in Wanted.", true)
-Info:AddLabel("Compass unit: once owned, Kaitun focuses on evolving it. It plays normally until Walled City Infinite is unlocked, farms takedowns there (resets at wave 50), then plays normally until challenges give the star fruits, then evolves.", true)
+Info:AddLabel("Compass unit: once owned, Kaitun keeps doing story until it is done or stuck, then farms its takedowns on Walled City Infinite (checks every 5 waves, resets at wave 50), stops as soon as it has enough, then evolves once challenges give the star fruits.", true)
 Info:AddLabel("Wanted (No Compass) = random pulls, same priority as the compass unit, forced into the team.", true)
 Info:AddLabel("Kaitun joins the game's group by itself (the compass code needs it). Trait rerolls are never used.", true)
 Info:AddLabel("Paste the copied config ABOVE the Kaitun loadstring and keep it there.", true)
@@ -148,6 +150,7 @@ local function build()
         ("    StoryHard = %s,"):format(tostring(Options.KTMode.Value == "Hard")),
         ("    RollAtGems = %d,"):format(num("KTRollAt", 0)),
         ("    SaveGems = %d,"):format(num("KTSave", 0)),
+        ("    ChallengesAfterEvolve = %s,"):format(tostring(((Library.Toggles or {}).KTChalAfter or Options.KTChalAfter).Value == true)),
         ("    Webhook = %q,"):format(tostring(Options.KTHook.Value or "")),
         ("    WebhookType = %q,"):format(tostring(Options.KTHookType.Value or "Goal Only")),
         ("    WebhookPing = %q,"):format(tostring(Options.KTHookPing.Value or "")),
