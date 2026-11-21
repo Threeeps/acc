@@ -29,6 +29,7 @@ local Scripts = {
     [10611639] = { name = "Anime Adventures", script_id = "a4749bc80faa19f486e2e50cf1b3ad79" },
     [861404864] = { name = "Anime Zero", script_id = "fae59dabfc6b436e5b33f814cab38d3a" },
     [462162891] = { name = "Card Origins", script_id = "3f50ae678c74a1ba6893aee5048d3ad1" },
+    [35139043] = { name = "Anime Crusaders X", script_id = "57caac1fe0889aa2b465fa0c92e83416" },
 }
 
 local current = Scripts[game.CreatorId]
